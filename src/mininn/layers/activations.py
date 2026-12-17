@@ -18,7 +18,7 @@ class ReLU(ActivationLayer):
             raise ShapeMismatchError(
                 f"ReLU expected shape: {x.shape}, got {grad.shape}"
             )
-        res = grad * (x > 0)
+        res: FloatArray = grad * (x > 0)
         return res
 
 class Sigmoid(ActivationLayer):
@@ -36,5 +36,5 @@ class Sigmoid(ActivationLayer):
             raise ShapeMismatchError(
                 f"Sigmoid expected shape: {y.shape}, got {grad.shape}"
             )
-        res = grad * y * (1 - y)
+        res: FloatArray = grad * y * (1 - y)
         return res
