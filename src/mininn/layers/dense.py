@@ -1,7 +1,7 @@
 import numpy as np
 
-from mininn.exceptions import MiniNNError, ShapeMismatchError, InvalidParameterError
-from mininn.layers.base import TrainableLayer, FloatArray
+from mininn.exceptions import InvalidParameterError, MiniNNError, ShapeMismatchError
+from mininn.layers.base import Float64Array, TrainableLayer
 
 
 class Dense(TrainableLayer):
@@ -12,7 +12,7 @@ class Dense(TrainableLayer):
             raise InvalidParameterError("In and out features must be positive")
         self._in_features = in_features
         self._out_features = out_features
-        self._cache: FloatArray | None = None
+        self._cache: Float64Array | None = None
 
         #Chưa khởi tạo hàm trọng số, dùng tạm str
         if initializer == "he":
@@ -37,21 +37,21 @@ class Dense(TrainableLayer):
     def out_features(self) -> int:
         return self._out_features
 
-    def get_weight(self) -> FloatArray:
+    def get_weight(self) -> Float64Array:
         return self._W.copy()
 
-    def get_bias(self) -> FloatArray:
+    def get_bias(self) -> Float64Array:
         return self._b.copy()
 
-    def forward(self, x: FloatArray) -> FloatArray:
+    def forward(self, x: Float64Array) -> Float64Array:
         if x.ndim != 2 or x.shape[0] != self._in_features:
             raise ShapeMismatchError(f"Input expected shape: ({self._in_features}, batch_size), got {x.shape}")
 
         self._cache = x
-        res: FloatArray = self._W @ x + self._b
+        res: Float64Array = self._W @ x + self._b
         return res
 
-    def backward(self, grad: FloatArray) -> FloatArray:
+    def backward(self, grad: Float64Array) -> Float64Array:
         x = self._cache
         if x is None:
             raise MiniNNError("Dense.backward() was called before forward(); cache is empty")
@@ -61,13 +61,13 @@ class Dense(TrainableLayer):
         
         self._dW[...] = grad @ x.T
         self._db[...] = np.sum(grad, axis=1, keepdims=True)
-        dx: FloatArray = self._W.T @ grad
+        dx: Float64Array = self._W.T @ grad
         return dx
 
-    def parameters(self) -> list[tuple[FloatArray, FloatArray]]:
+    def parameters(self) -> list[tuple[Float64Array, Float64Array]]:
         """Return list of (weight, grad) pairs for Dense parameters."""
         return [(self._W, self._dW), (self._b, self._db)]
 
     @classmethod
-    def from_dict(cls, cfg) -> 'Dense': #Do later
+    def from_dict(cls, cfg: dict[str, object]) -> 'Dense': #Do later
         raise NotImplementedError()
