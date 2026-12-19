@@ -1,6 +1,8 @@
 import numpy as np
 from numpy.typing import NDArray
 
+from mininn.layers.base import Layer
+
 type Float64Array = NDArray[np.float64]
 
 class Sequential:

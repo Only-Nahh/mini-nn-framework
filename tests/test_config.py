@@ -38,4 +38,4 @@ def test_frozen_config() -> None:
     config = TrainingConfig()
 
     with pytest.raises(FrozenInstanceError):
-        config.epochs = 200
+        config.epochs = 200 # type: ignore[misc]
