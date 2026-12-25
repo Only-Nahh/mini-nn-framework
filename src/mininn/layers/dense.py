@@ -83,5 +83,5 @@ class Dense(TrainableLayer):
         return [(self._W, self._dW), (self._b, self._db)]
 
     @classmethod
-    def from_dict(cls, cfg) -> 'Dense': #Do later
+    def from_dict(cls, cfg: dict[str, object]) -> 'Dense': #Do later
         raise NotImplementedError()
