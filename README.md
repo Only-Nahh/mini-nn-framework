@@ -7,10 +7,10 @@ các kiến thức OOP như kế thừa, lớp trừu tượng (ABC), đa hình 
 
 ## Thành viên và phân công
 
-| Thành viên | Công việc phụ trách |
-| --- | --- |
-| A | Lõi tính toán, Tensor, Autograd và các tầng mạng (Layers). |
-| B | Mô hình, hàm mất mát, bộ tối ưu, cấu hình, huấn luyện và lưu trữ mô hình. |
+| Thành viên | Họ và tên | Công việc phụ trách |
+| --- | --- | --- |
+| A | Lê Anh Tuấn | Lõi tính toán, Tensor, Autograd và các tầng mạng (Layers). |
+| B | Triệu Quang Vinh | Mô hình, hàm mất mát, bộ tối ưu, cấu hình, huấn luyện và lưu trữ mô hình. |
 
 ## Chức năng tại Mốc 1
 
