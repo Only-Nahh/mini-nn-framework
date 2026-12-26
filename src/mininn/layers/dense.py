@@ -1,3 +1,5 @@
+"""Fully connected layers and weight initializers."""
+
 from collections.abc import Callable
 
 import numpy as np
@@ -27,8 +29,11 @@ def normal_init(in_features: int, out_features: int, rng: np.random.Generator) -
     return rng.normal(0, 0.01, size=(out_features, in_features)).astype(np.float64)
 
 class Dense(TrainableLayer):
+    """A fully connected neural network layer."""
+
     def __init__(self, in_features: int, out_features: int, name: str | None,
                 initializer: WeightInitializer = he_init, seed: int | None = None) -> None:
+        """Initialize the layer weights, biases and gradients."""
         if in_features <= 0 or out_features <= 0:
             raise InvalidParameterError("In and out features must be positive")
         
@@ -46,19 +51,24 @@ class Dense(TrainableLayer):
 
     @property
     def in_features(self) -> int:
+        """Return the number of input features."""
         return self._in_features
 
     @property
     def out_features(self) -> int:
+        """Return the number of output features."""
         return self._out_features
 
     def get_weight(self) -> Float64Array:
+        """Return a copy of the weights."""
         return self._W.copy()
 
     def get_bias(self) -> Float64Array:
+        """Return a copy of the biases."""
         return self._b.copy()
 
     def forward(self, x: Float64Array) -> Float64Array:
+        """Compute the weighted input plus bias."""
         if x.ndim != 2 or x.shape[0] != self._in_features:
             raise ShapeMismatchError(f"Input expected shape: ({self._in_features}, batch_size), got {x.shape}")
 
@@ -67,6 +77,7 @@ class Dense(TrainableLayer):
         return res
 
     def backward(self, grad: Float64Array) -> Float64Array:
+        """Compute weight, bias and input gradients."""
         x = self._cache
         if x is None:
             raise MiniNNError("Dense.backward() was called before forward(); cache is empty")
@@ -85,4 +96,5 @@ class Dense(TrainableLayer):
 
     @classmethod
     def from_dict(cls, cfg: dict[str, object]) -> 'Dense': #Do later
+        """Placeholder for creating a dense layer from a dictionary."""
         raise NotImplementedError()

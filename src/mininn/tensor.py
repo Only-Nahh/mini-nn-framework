@@ -12,10 +12,13 @@ from mininn.exceptions import InvalidParameterError, ShapeMismatchError
 type Float64Array = NDArray[np.float64]
 
 class Tensor:
+    """A NumPy array with automatic gradient tracking."""
+
     def __init__(self, data: ArrayLike, * ,
                 requires_grad: bool = False,
                 children: tuple[Tensor,...] = (),
                 op: str = ""):
+        """Store tensor data and initialize gradient tracking."""
         self._data: Float64Array = np.array(data, dtype=np.float64, copy=True)
         self._requires_grad: bool = requires_grad
         if self._requires_grad:
@@ -28,33 +31,40 @@ class Tensor:
 
     @property
     def requires_grad(self) -> bool:
+        """Return whether the tensor tracks gradients."""
         return self._requires_grad
     
     @property
     def data(self) -> Float64Array:
+        """Return a copy of the tensor data."""
         return self._data.copy()
     
     @property
     def grad(self) -> Float64Array | None:
+        """Return a copy of the gradient if available."""
         if self._grad is None:
             return None
         return self._grad.copy()
 
     @property
     def shape(self) -> tuple[int,...]:
+        """Return the dimensions of the tensor."""
         return self._data.shape
 
     @property
     def ndim(self) -> int:
+        """Return the number of tensor dimensions."""
         return self._data.ndim
 
     @staticmethod
     def _ensure_tensor(other: Tensor | float) -> Tensor:
+        """Convert a scalar into a tensor when needed."""
         if isinstance(other, Tensor):
             return other
         return Tensor(other, requires_grad=False)
     
     def zero_grad(self) -> None:
+        """Reset the stored gradient to zero."""
         if self._grad is not None:
             self._grad.fill(0.0)
 
@@ -73,6 +83,7 @@ class Tensor:
         visited: set[int] = set()
 
         def build_topo(node: Tensor) -> None:
+            """Visit graph nodes in dependency order."""
             node_id = id(node)
             if node_id not in visited:
                 visited.add(node_id)
@@ -88,6 +99,7 @@ class Tensor:
 
     @staticmethod
     def _unbroadcast(grad: Float64Array, target_shape: tuple[int,...]) -> Float64Array:
+        """Sum broadcast gradients back to the original shape."""
         res: Float64Array = grad
 
         while res.ndim > len(target_shape):
@@ -98,6 +110,7 @@ class Tensor:
         return res
 
     def __add__(self, other: Tensor | float) -> Tensor:
+        """Add a tensor or scalar element-wise."""
         new_tensor = self._ensure_tensor(other)
         try:
             new_data = self._data + new_tensor._data
@@ -116,6 +129,7 @@ class Tensor:
         )
 
         def _backward() -> None:
+            """Accumulate gradients for addition."""
             if out_tensor._grad is None:
                 return
 
@@ -129,6 +143,7 @@ class Tensor:
         return out_tensor
 
     def __mul__(self, other: Tensor | float) -> Tensor:
+        """Multiply a tensor or scalar element-wise."""
         new_tensor = self._ensure_tensor(other)
         try:
             new_data = self._data * new_tensor._data
@@ -147,6 +162,7 @@ class Tensor:
         )
 
         def _backward() -> None:
+            """Accumulate gradients using the product rule."""
             if out_tensor._grad is None:
                 return
 
@@ -160,6 +176,7 @@ class Tensor:
         return out_tensor
 
     def __matmul__(self, other: Tensor) -> Tensor:    
+        """Compute matrix multiplication with another tensor."""
         try:
             new_data = self._data @ other._data
         except ValueError as exc:
@@ -177,6 +194,7 @@ class Tensor:
         )
 
         def _backward() -> None:
+            """Accumulate gradients for matrix multiplication."""
             if out_tensor._grad is None:
                 return
 
@@ -190,6 +208,7 @@ class Tensor:
         return out_tensor
 
     def __repr__(self) -> str:
+        """Return a readable tensor summary."""
         op_part = f", op={self._op!r}" if self._op else ""
         return (
             f"Tensor(shape={self.shape}, requires_grad={self._requires_grad}{op_part})"

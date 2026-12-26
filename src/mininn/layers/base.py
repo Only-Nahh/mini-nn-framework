@@ -1,3 +1,5 @@
+"""Base classes for neural network layers."""
+
 from abc import ABC, abstractmethod
 from typing import ClassVar
 
@@ -13,18 +15,22 @@ class Layer(ABC):
     _layer_count: ClassVar[int] = 0
 
     def __init__(self, name: str | None = None) -> None:
+        """Initialize the layer name and update the layer count."""
         Layer._layer_count += 1
         self._name = name
 
     @classmethod
     def get_layer_count(cls) -> int:
+        """Return the number of layers created."""
         return Layer._layer_count
 
     @property
     def name(self) -> str | None:
+        """Return the layer name."""
         return self._name
 
     def parameters(self) -> list[tuple[Float64Array, Float64Array]]:
+        """Return an empty list for layers without trainable parameters."""
         return []
 
     @abstractmethod
@@ -40,6 +46,7 @@ class TrainableLayer(Layer):
     """Base abstract class for Dense"""
 
     def __init__(self, name: str | None = None) -> None:
+        """Initialize the trainable layer."""
         super().__init__(name)
 
     @abstractmethod
@@ -51,10 +58,12 @@ class ActivationLayer(Layer):
     """Base abstract class for activation layer"""
 
     def __init__(self, name: str | None = None) -> None:
+        """Initialize the layer with an empty cache."""
         super().__init__(name)
         self._cache: Float64Array | None = None
 
     def _get_cache(self) -> Float64Array:
+        """Return cached forward data or raise an error if missing."""
         if self._cache is None:
             raise MiniNNError(
                 f"{self.__class__.__name__}: must call forward() before backward()."
