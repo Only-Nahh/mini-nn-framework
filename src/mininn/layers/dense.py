@@ -1,29 +1,44 @@
+from collections.abc import Callable
+
 import numpy as np
 
 from mininn.exceptions import InvalidParameterError, MiniNNError, ShapeMismatchError
 from mininn.layers.base import Float64Array, TrainableLayer
 
+#Kiểu của hàm khởi tạo trọng số: nhận [in_features, out_features, rng] -> W
+type WeightInitializer = Callable[[int, int, np.random.Generator], Float64Array]
+
+
+def he_init(in_features: int, out_features: int, rng: np.random.Generator) -> Float64Array:
+    """He initialization"""
+
+    scale = float(np.sqrt(2 / in_features))
+    return rng.normal(0, scale, size=(out_features, in_features)).astype(np.float64)
+
+def xavier_init(in_features: int, out_features: int, rng: np.random.Generator) -> Float64Array:
+    """Xavier initialization"""
+
+    scale = float(np.sqrt(2 / (in_features + out_features)))
+    return rng.normal(0, scale, size=(out_features, in_features)).astype(np.float64)
+
+def normal_init(in_features: int, out_features: int, rng: np.random.Generator) -> Float64Array:
+    """Normal initialization (scale = 0.01)"""
+
+    return rng.normal(0, 0.01, size=(out_features, in_features)).astype(np.float64)
 
 class Dense(TrainableLayer):
-    def __init__(self, name: str | None, in_features: int, out_features: int,
-                initializer: str = "he", seed: int | None = None) -> None:
-        super().__init__(name)
+    def __init__(self, in_features: int, out_features: int, name: str | None,
+                initializer: WeightInitializer = he_init, seed: int | None = None) -> None:
         if in_features <= 0 or out_features <= 0:
             raise InvalidParameterError("In and out features must be positive")
+        
+        super().__init__(name)
         self._in_features = in_features
         self._out_features = out_features
         self._cache: Float64Array | None = None
 
-        #Chưa khởi tạo hàm trọng số, dùng tạm str
-        if initializer == "he":
-            scale = np.sqrt(2 / in_features)
-        elif initializer == "xavier":
-            scale = np.sqrt(2 / (in_features + out_features))
-        else:
-            scale = 0.01
-
         rng = np.random.default_rng(seed)
-        self._W = rng.normal(0, scale, size=(out_features, in_features)).astype(np.float64)
+        self._W = initializer(in_features, out_features, rng)        
         self._b = np.zeros((out_features, 1), dtype=np.float64)
 
         self._dW = np.zeros_like(self._W)
@@ -47,7 +62,7 @@ class Dense(TrainableLayer):
         if x.ndim != 2 or x.shape[0] != self._in_features:
             raise ShapeMismatchError(f"Input expected shape: ({self._in_features}, batch_size), got {x.shape}")
 
-        self._cache = x
+        self._cache = x.copy()
         res: Float64Array = self._W @ x + self._b
         return res
 
