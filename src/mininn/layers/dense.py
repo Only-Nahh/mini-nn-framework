@@ -1,4 +1,5 @@
 from collections.abc import Callable
+
 import numpy as np
 
 from mininn.exceptions import InvalidParameterError, MiniNNError, ShapeMismatchError

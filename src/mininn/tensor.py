@@ -1,20 +1,20 @@
 """Core Tensor class and autograd computation graph skeleton."""
 
-from abc import ABC, abstractmethod
+from __future__ import annotations
+
+from collections.abc import Callable
 
 import numpy as np
 from numpy.typing import ArrayLike, NDArray
 
-from collections.abc import Callable
-from mininn.exceptions import ShapeMismatchError, InvalidParameterError
-
+from mininn.exceptions import InvalidParameterError, ShapeMismatchError
 
 type Float64Array = NDArray[np.float64]
 
 class Tensor:
     def __init__(self, data: ArrayLike, * ,
                 requires_grad: bool = False,
-                children: tuple['Tensor',...] = (),
+                children: tuple[Tensor,...] = (),
                 op: str = ""):
         self._data: Float64Array = np.array(data, dtype=np.float64, copy=True)
         self._requires_grad: bool = requires_grad
@@ -22,7 +22,7 @@ class Tensor:
             self._grad: Float64Array | None = np.zeros_like(self._data, dtype=np.float64)
         else:
             self._grad = None
-        self._prev: tuple['Tensor',...] = children
+        self._prev: tuple[Tensor,...] = children
         self._op: str = op
         self._backward: Callable[[], None] = lambda: None
 
@@ -32,13 +32,13 @@ class Tensor:
     
     @property
     def data(self) -> Float64Array:
-        return self._data
+        return self._data.copy()
     
     @property
     def grad(self) -> Float64Array | None:
         if self._grad is None:
             return None
-        return self._grad
+        return self._grad.copy()
 
     @property
     def shape(self) -> tuple[int,...]:
@@ -49,10 +49,10 @@ class Tensor:
         return self._data.ndim
 
     @staticmethod
-    def _ensure_tensor(other: 'Tensor' | float | int) -> 'Tensor':
-        if isinstance(other, 'Tensor'):
+    def _ensure_tensor(other: Tensor | float) -> Tensor:
+        if isinstance(other, Tensor):
             return other
-        return Tensor(other, False)
+        return Tensor(other, requires_grad=False)
     
     def zero_grad(self) -> None:
         if self._grad is not None:
@@ -97,14 +97,14 @@ class Tensor:
                 res = np.asarray(res.sum(axis=axis, keepdims=True), dtype=np.float64)
         return res
 
-    def __add__(self, other: 'Tensor' | float | int) -> 'Tensor':
+    def __add__(self, other: Tensor | float) -> Tensor:
         new_tensor = self._ensure_tensor(other)
         try:
-            new_data = self._data + new_data._data
-        except:
+            new_data = self._data + new_tensor._data
+        except ValueError as exc:
             raise ShapeMismatchError(
                 f"Cannot add tensors with shapes {self.shape} and {new_tensor.shape}"
-            ) from ValueError
+            ) from exc
 
         requires_grad = self.requires_grad or new_tensor.requires_grad
 
@@ -122,20 +122,20 @@ class Tensor:
             if self._requires_grad and self._grad is not None:
                 self._grad += self._unbroadcast(out_tensor._grad, self.shape)
             if new_tensor._requires_grad and new_tensor._grad is not None:
-                new_tensor += self._unbroadcast(out_tensor._grad, new_tensor.shape)
+                new_tensor._grad += self._unbroadcast(out_tensor._grad, new_tensor.shape)
 
         if requires_grad:
             out_tensor._backward = _backward
         return out_tensor
 
-    def __mul__(self, other: 'Tensor' | float | int) -> 'Tensor':
+    def __mul__(self, other: Tensor | float) -> Tensor:
         new_tensor = self._ensure_tensor(other)
         try:
-            new_data = self._data * new_data._data
-        except:
+            new_data = self._data * new_tensor._data
+        except ValueError as exc:
             raise ShapeMismatchError(
                 f"Cannot add tensors with shapes {self.shape} and {new_tensor.shape}"
-            ) from ValueError
+            ) from exc
 
         requires_grad = self.requires_grad or new_tensor.requires_grad
 
@@ -151,21 +151,21 @@ class Tensor:
                 return
 
             if self._requires_grad and self._grad is not None:
-                self._grad += self._unbroadcast(out_tensor._grad, self.shape) * new_tensor._data
+                self._grad += self._unbroadcast(out_tensor._grad * new_tensor._data, self.shape)
             if new_tensor._requires_grad and new_tensor._grad is not None:
-                new_tensor += self._unbroadcast(out_tensor._grad, new_tensor.shape) * self._data
+                new_tensor._grad += self._unbroadcast(out_tensor._grad * self._data, new_tensor.shape)
 
         if requires_grad:
             out_tensor._backward = _backward
         return out_tensor
 
-    def __matmul__(self, other: 'Tensor') -> 'Tensor':    
+    def __matmul__(self, other: Tensor) -> Tensor:    
         try:
             new_data = self._data @ other._data
-        except:
+        except ValueError as exc:
             raise ShapeMismatchError(
                 f"Cannot add tensors with shapes {self.shape} and {other.shape}"
-            ) from ValueError
+            ) from exc
 
         requires_grad = self.requires_grad or other.requires_grad
 
@@ -182,8 +182,8 @@ class Tensor:
 
             if self._requires_grad and self._grad is not None:
                 self._grad += out_tensor._grad @ other._data.T
-            if new_tensor._requires_grad and new_tensor._grad is not None:
-                new_tensor += self._data.T @ out_tensor._grad
+            if other._requires_grad and other._grad is not None:
+                other._grad += self._data.T @ out_tensor._grad
 
         if requires_grad:
             out_tensor._backward = _backward

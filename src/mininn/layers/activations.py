@@ -25,7 +25,7 @@ class Sigmoid(ActivationLayer):
     """Sigmoid Activation Layer"""
 
     def forward(self, x: Float64Array) -> Float64Array:
-        y = 1 / (1 + np.exp(-np.clip(x, -500, 500)))
+        y: Float64Array = 1 / (1 + np.exp(-np.clip(x, -500, 500)))
         self._cache = y.copy()
         return y
 
