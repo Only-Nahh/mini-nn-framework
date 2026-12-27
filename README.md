@@ -16,6 +16,7 @@ các kiến thức OOP như kế thừa, lớp trừu tượng (ABC), đa hình 
 
 | Thành phần | Chức năng đã triển khai |
 | --- | --- |
+| `Tensor` | Lưu dữ liệu, theo dõi gradient và hỗ trợ autograd cho các phép `+`, `*`, `@`. |
 | `Layer`, `TrainableLayer`, `ActivationLayer` | Giao diện và các lớp cơ sở của tầng mạng. |
 | `Dense`, `ReLU`, `Sigmoid` | Tầng kết nối đầy đủ và các hàm kích hoạt có forward, backward. |
 | `Sequential` | Ghép nhiều tầng, lan truyền xuôi, lan truyền ngược và thu thập tham số. |
@@ -29,7 +30,12 @@ các kiến thức OOP như kế thừa, lớp trừu tượng (ABC), đa hình 
 
 ```text
 mini-nn-framework/
+├── docs/
+│   ├── DeXuat.pdf
+│   ├── ClassDiagram.png
+│   └── ClassDiagram.drawio
 ├── src/mininn/
+│   ├── tensor.py
 │   ├── layers/
 │   │   ├── base.py
 │   │   ├── dense.py
@@ -94,7 +100,7 @@ x = np.array([[1.0, 2.0], [3.0, 4.0]])
 y = np.array([[0.0, 1.0]])
 
 model = Sequential([
-    Dense(name=None, in_features =. 2, out_features = 3, seed =. 42),
+    Dense(name = None, in_features = 2, out_features = 3, seed = 42),
     Sigmoid(),
     Dense(name = None, in_features = 3, out_features = 1, seed = 43),
 ])
@@ -123,6 +129,24 @@ Kết quả ví dụ cho thấy loss giảm sau một bước cập nhật.
 Loss before: 0.248823
 Loss after:  0.248623
 ```
+
+### Ví dụ tính gradient với `Tensor`
+
+Tính đạo hàm của biểu thức `y = x * x + 3` tại `x = 2` bằng autograd.
+
+```python
+from mininn.tensor import Tensor
+
+x = Tensor(2.0, requires_grad = True)
+y = x * x + 3.0
+y.backward()
+
+print(y.data)  # 7.0
+print(x.grad)  # 4.0
+```
+
+`backward()` truyền gradient qua đồ thị tính toán. Kết quả đạo hàm được
+lưu trong `x.grad`.
 
 ## Kiểm thử
 

@@ -1,0 +1,476 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" type="device" version="26.0.5">
+  <diagram id="class-diagram-moc1" name="Class Diagram — Mốc 1">
+    <mxGraphModel dx="2820" dy="1615" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2820" pageHeight="1615" math="0" shadow="0" background="#FFFFFF">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="&lt;b&gt;Mini Neural Network Framework · Class Diagram&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;rounded=0;strokeColor=none;fillColor=none;spacing=0;fontFamily=Helvetica;fontSize=34;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="50" y="18" width="2720" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" value="Mốc 1" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;rounded=0;strokeColor=none;fillColor=none;spacing=0;fontFamily=Helvetica;fontSize=19;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="50" y="62" width="2720" height="29" as="geometry" />
+        </mxCell>
+        <mxCell id="Layer" value="&lt;span style=&quot;font-size:14px;color:#333333&quot;&gt;«ABC»&lt;/span&gt;&lt;br&gt;&lt;i&gt;&lt;b&gt;Layer&lt;/b&gt;&lt;/i&gt;" style="swimlane;html=1;horizontal=1;startSize=48;rounded=0;collapsible=0;recursiveResize=0;resizeParent=0;swimlaneLine=1;separatorColor=#000000;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1;fontFamily=Helvetica;fontSize=20;fontColor=#000000;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="700" y="160" width="620" height="248" as="geometry" />
+        </mxCell>
+        <mxCell id="Layer-a0" value="# _layer_count: ClassVar[int] = 0" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;rounded=0;strokeColor=none;fillColor=none;spacing=0;fontFamily=Helvetica;fontSize=15;fontColor=#000000;spacingLeft=12;" vertex="1" parent="Layer">
+          <mxGeometry x="0" y="56" width="620" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="Layer-a1" value="# _name: str | None" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;rounded=0;strokeColor=none;fillColor=none;spacing=0;fontFamily=Helvetica;fontSize=15;fontColor=#000000;spacingLeft=12;" vertex="1" parent="Layer">
+          <mxGeometry x="0" y="77" width="620" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="Layer-a2" value="+ name: str | None {readOnly}" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;rounded=0;strokeColor=none;fillColor=none;spacing=0;fontFamily=Helvetica;fontSize=15;fontColor=#000000;spacingLeft=12;" vertex="1" parent="Layer">
+          <mxGeometry x="0" y="98" width="620" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="Layer-div" value="" style="line;html=1;strokeColor=#000000;strokeWidth=1;direction=east;" vertex="1" parent="Layer">
+          <mxGeometry x="0" y="127" width="620" height="0" as="geometry" />
+        </mxCell>
+        <mxCell id="Layer-m0" value="+ __init__(name: str | None = None): None" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;rounded=0;strokeColor=none;fillColor=none;spacing=0;fontFamily=Helvetica;fontSize=15;fontColor=#000000;spacingLeft=12;" vertex="1" parent="Layer">
+          <mxGeometry x="0" y="135" width="620" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="Layer-m1" value="+ get_layer_count(): int {classmethod}" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;rounded=0;strokeColor=none;fillColor=none;spacing=0;fontFamily=Helvetica;fontSize=15;fontColor=#000000;spacingLeft=12;" vertex="1" parent="Layer">
+          <mxGeometry x="0" y="156" width="620" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="Layer-m2" value="+ parameters(): list[tuple[Float64Array, Float64Array]]" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;rounded=0;strokeColor=none;fillColor=none;spacing=0;fontFamily=Helvetica;fontSize=15;fontColor=#000000;spacingLeft=12;" vertex="1" parent="Layer">
+          <mxGeometry x="0" y="177" width="620" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="Layer-m3" value="&lt;i&gt;+ forward(x: Float64Array): Float64Array&lt;/i&gt;" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;rounded=0;strokeColor=none;fillColor=none;spacing=0;fontFamily=Helvetica;fontSize=15;fontColor=#000000;spacingLeft=12;" vertex="1" parent="Layer">
+          <mxGeometry x="0" y="198" width="620" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="Layer-m4" value="&lt;i&gt;+ backward(grad: Float64Array): Float64Array&lt;/i&gt;" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;rounded=0;strokeColor=none;fillColor=none;spacing=0;fontFamily=Helvetica;fontSize=15;fontColor=#000000;spacingLeft=12;" vertex="1" parent="Layer">
+          <mxGeometry x="0" y="219" width="620" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="TrainableLayer" value="&lt;span style=&quot;font-size:14px;color:#333333&quot;&gt;«ABC»&lt;/span&gt;&lt;br&gt;&lt;i&gt;&lt;b&gt;TrainableLayer&lt;/b&gt;&lt;/i&gt;" style="swimlane;html=1;horizontal=1;startSize=48;rounded=0;collapsible=0;recursiveResize=0;resizeParent=0;swimlaneLine=1;separatorColor=#000000;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1;fontFamily=Helvetica;fontSize=20;fontColor=#000000;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="75" y="500" width="590" height="124" as="geometry" />
+        </mxCell>
+        <mxCell id="TrainableLayer-div" value="" style="line;html=1;strokeColor=#000000;strokeWidth=1;direction=east;" vertex="1" parent="TrainableLayer">
+          <mxGeometry x="0" y="66" width="590" height="0" as="geometry" />
+        </mxCell>
+        <mxCell id="TrainableLayer-m0" value="+ __init__(name: str | None = None): None" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;rounded=0;strokeColor=none;fillColor=none;spacing=0;fontFamily=Helvetica;fontSize=15;fontColor=#000000;spacingLeft=12;" vertex="1" parent="TrainableLayer">
+          <mxGeometry x="0" y="74" width="590" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="TrainableLayer-m1" value="&lt;i&gt;+ parameters(): list[tuple[Float64Array, Float64Array]]&lt;/i&gt;" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;rounded=0;strokeColor=none;fillColor=none;spacing=0;fontFamily=Helvetica;fontSize=15;fontColor=#000000;spacingLeft=12;" vertex="1" parent="TrainableLayer">
+          <mxGeometry x="0" y="95" width="590" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="ActivationLayer" value="&lt;span style=&quot;font-size:14px;color:#333333&quot;&gt;«ABC»&lt;/span&gt;&lt;br&gt;&lt;i&gt;&lt;b&gt;ActivationLayer&lt;/b&gt;&lt;/i&gt;" style="swimlane;html=1;horizontal=1;startSize=48;rounded=0;collapsible=0;recursiveResize=0;resizeParent=0;swimlaneLine=1;separatorColor=#000000;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1;fontFamily=Helvetica;fontSize=20;fontColor=#000000;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="750" y="500" width="570" height="143" as="geometry" />
+        </mxCell>
+        <mxCell id="ActivationLayer-a0" value="# _cache: Float64Array | None" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;rounded=0;strokeColor=none;fillColor=none;spacing=0;fontFamily=Helvetica;fontSize=15;fontColor=#000000;spacingLeft=12;" vertex="1" parent="ActivationLayer">
+          <mxGeometry x="0" y="56" width="570" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="ActivationLayer-div" value="" style="line;html=1;strokeColor=#000000;strokeWidth=1;direction=east;" vertex="1" parent="ActivationLayer">
+          <mxGeometry x="0" y="85" width="570" height="0" as="geometry" />
+        </mxCell>
+        <mxCell id="ActivationLayer-m0" value="+ __init__(name: str | None = None): None" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;rounded=0;strokeColor=none;fillColor=none;spacing=0;fontFamily=Helvetica;fontSize=15;fontColor=#000000;spacingLeft=12;" vertex="1" parent="ActivationLayer">
+          <mxGeometry x="0" y="93" width="570" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="ActivationLayer-m1" value="# _get_cache(): Float64Array" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;rounded=0;strokeColor=none;fillColor=none;spacing=0;fontFamily=Helvetica;fontSize=15;fontColor=#000000;spacingLeft=12;" vertex="1" parent="ActivationLayer">
+          <mxGeometry x="0" y="114" width="570" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="Dense" value="&lt;b&gt;Dense&lt;/b&gt;" style="swimlane;html=1;horizontal=1;startSize=48;rounded=0;collapsible=0;recursiveResize=0;resizeParent=0;swimlaneLine=1;separatorColor=#000000;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1;fontFamily=Helvetica;fontSize=20;fontColor=#000000;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="75" y="750" width="640" height="437" as="geometry" />
+        </mxCell>
+        <mxCell id="Dense-a0" value="# _in_features: int" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;rounded=0;strokeColor=none;fillColor=none;spacing=0;fontFamily=Helvetica;fontSize=15;fontColor=#000000;spacingLeft=12;" vertex="1" parent="Dense">
+          <mxGeometry x="0" y="56" width="640" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="Dense-a1" value="# _out_features: int" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;rounded=0;strokeColor=none;fillColor=none;spacing=0;fontFamily=Helvetica;fontSize=15;fontColor=#000000;spacingLeft=12;" vertex="1" parent="Dense">
+          <mxGeometry x="0" y="77" width="640" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="Dense-a2" value="# _cache: Float64Array | None" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;rounded=0;strokeColor=none;fillColor=none;spacing=0;fontFamily=Helvetica;fontSize=15;fontColor=#000000;spacingLeft=12;" vertex="1" parent="Dense">
+          <mxGeometry x="0" y="98" width="640" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="Dense-a3" value="# _W: Float64Array" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;rounded=0;strokeColor=none;fillColor=none;spacing=0;fontFamily=Helvetica;fontSize=15;fontColor=#000000;spacingLeft=12;" vertex="1" parent="Dense">
+          <mxGeometry x="0" y="119" width="640" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="Dense-a4" value="# _b: Float64Array" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;rounded=0;strokeColor=none;fillColor=none;spacing=0;fontFamily=Helvetica;fontSize=15;fontColor=#000000;spacingLeft=12;" vertex="1" parent="Dense">
+          <mxGeometry x="0" y="140" width="640" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="Dense-a5" value="# _dW: Float64Array" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;rounded=0;strokeColor=none;fillColor=none;spacing=0;fontFamily=Helvetica;fontSize=15;fontColor=#000000;spacingLeft=12;" vertex="1" parent="Dense">
+          <mxGeometry x="0" y="161" width="640" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="Dense-a6" value="# _db: Float64Array" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;rounded=0;strokeColor=none;fillColor=none;spacing=0;fontFamily=Helvetica;fontSize=15;fontColor=#000000;spacingLeft=12;" vertex="1" parent="Dense">
+          <mxGeometry x="0" y="182" width="640" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="Dense-a7" value="+ in_features: int {readOnly}" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;rounded=0;strokeColor=none;fillColor=none;spacing=0;fontFamily=Helvetica;fontSize=15;fontColor=#000000;spacingLeft=12;" vertex="1" parent="Dense">
+          <mxGeometry x="0" y="203" width="640" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="Dense-a8" value="+ out_features: int {readOnly}" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;rounded=0;strokeColor=none;fillColor=none;spacing=0;fontFamily=Helvetica;fontSize=15;fontColor=#000000;spacingLeft=12;" vertex="1" parent="Dense">
+          <mxGeometry x="0" y="224" width="640" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="Dense-div" value="" style="line;html=1;strokeColor=#000000;strokeWidth=1;direction=east;" vertex="1" parent="Dense">
+          <mxGeometry x="0" y="253" width="640" height="0" as="geometry" />
+        </mxCell>
+        <mxCell id="Dense-m0" value="+ __init__(in_features: int, out_features: int, name: str | None, initializer: WeightInitializer =&lt;br&gt;he_init, seed: int | None = None): None" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;rounded=0;strokeColor=none;fillColor=none;spacing=0;fontFamily=Helvetica;fontSize=15;fontColor=#000000;spacingLeft=12;" vertex="1" parent="Dense">
+          <mxGeometry x="0" y="261" width="640" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="Dense-m1" value="+ get_weight(): Float64Array" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;rounded=0;strokeColor=none;fillColor=none;spacing=0;fontFamily=Helvetica;fontSize=15;fontColor=#000000;spacingLeft=12;" vertex="1" parent="Dense">
+          <mxGeometry x="0" y="303" width="640" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="Dense-m2" value="+ get_bias(): Float64Array" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;rounded=0;strokeColor=none;fillColor=none;spacing=0;fontFamily=Helvetica;fontSize=15;fontColor=#000000;spacingLeft=12;" vertex="1" parent="Dense">
+          <mxGeometry x="0" y="324" width="640" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="Dense-m3" value="+ forward(x: Float64Array): Float64Array" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;rounded=0;strokeColor=none;fillColor=none;spacing=0;fontFamily=Helvetica;fontSize=15;fontColor=#000000;spacingLeft=12;" vertex="1" parent="Dense">
+          <mxGeometry x="0" y="345" width="640" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="Dense-m4" value="+ backward(grad: Float64Array): Float64Array" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;rounded=0;strokeColor=none;fillColor=none;spacing=0;fontFamily=Helvetica;fontSize=15;fontColor=#000000;spacingLeft=12;" vertex="1" parent="Dense">
+          <mxGeometry x="0" y="366" width="640" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="Dense-m5" value="+ parameters(): list[tuple[Float64Array, Float64Array]]" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;rounded=0;strokeColor=none;fillColor=none;spacing=0;fontFamily=Helvetica;fontSize=15;fontColor=#000000;spacingLeft=12;" vertex="1" parent="Dense">
+          <mxGeometry x="0" y="387" width="640" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="Dense-m6" value="+ from_dict(cfg: dict[str, object]): Dense {classmethod, stub}" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;rounded=0;strokeColor=none;fillColor=none;spacing=0;fontFamily=Helvetica;fontSize=15;fontColor=#000000;spacingLeft=12;" vertex="1" parent="Dense">
+          <mxGeometry x="0" y="408" width="640" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="ReLU" value="&lt;b&gt;ReLU&lt;/b&gt;" style="swimlane;html=1;horizontal=1;startSize=48;rounded=0;collapsible=0;recursiveResize=0;resizeParent=0;swimlaneLine=1;separatorColor=#000000;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1;fontFamily=Helvetica;fontSize=20;fontColor=#000000;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="760" y="790" width="350" height="124" as="geometry" />
+        </mxCell>
+        <mxCell id="ReLU-div" value="" style="line;html=1;strokeColor=#000000;strokeWidth=1;direction=east;" vertex="1" parent="ReLU">
+          <mxGeometry x="0" y="66" width="350" height="0" as="geometry" />
+        </mxCell>
+        <mxCell id="ReLU-m0" value="+ forward(x: Float64Array): Float64Array" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;rounded=0;strokeColor=none;fillColor=none;spacing=0;fontFamily=Helvetica;fontSize=15;fontColor=#000000;spacingLeft=12;" vertex="1" parent="ReLU">
+          <mxGeometry x="0" y="74" width="350" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="ReLU-m1" value="+ backward(grad: Float64Array): Float64Array" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;rounded=0;strokeColor=none;fillColor=none;spacing=0;fontFamily=Helvetica;fontSize=15;fontColor=#000000;spacingLeft=12;" vertex="1" parent="ReLU">
+          <mxGeometry x="0" y="95" width="350" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="Sigmoid" value="&lt;b&gt;Sigmoid&lt;/b&gt;" style="swimlane;html=1;horizontal=1;startSize=48;rounded=0;collapsible=0;recursiveResize=0;resizeParent=0;swimlaneLine=1;separatorColor=#000000;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1;fontFamily=Helvetica;fontSize=20;fontColor=#000000;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1130" y="790" width="350" height="124" as="geometry" />
+        </mxCell>
+        <mxCell id="Sigmoid-div" value="" style="line;html=1;strokeColor=#000000;strokeWidth=1;direction=east;" vertex="1" parent="Sigmoid">
+          <mxGeometry x="0" y="66" width="350" height="0" as="geometry" />
+        </mxCell>
+        <mxCell id="Sigmoid-m0" value="+ forward(x: Float64Array): Float64Array" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;rounded=0;strokeColor=none;fillColor=none;spacing=0;fontFamily=Helvetica;fontSize=15;fontColor=#000000;spacingLeft=12;" vertex="1" parent="Sigmoid">
+          <mxGeometry x="0" y="74" width="350" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="Sigmoid-m1" value="+ backward(grad: Float64Array): Float64Array" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;rounded=0;strokeColor=none;fillColor=none;spacing=0;fontFamily=Helvetica;fontSize=15;fontColor=#000000;spacingLeft=12;" vertex="1" parent="Sigmoid">
+          <mxGeometry x="0" y="95" width="350" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="Tensor" value="&lt;b&gt;Tensor&lt;/b&gt;" style="swimlane;html=1;horizontal=1;startSize=48;rounded=0;collapsible=0;recursiveResize=0;resizeParent=0;swimlaneLine=1;separatorColor=#000000;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1;fontFamily=Helvetica;fontSize=20;fontColor=#000000;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="760" y="990" width="690" height="521" as="geometry" />
+        </mxCell>
+        <mxCell id="Tensor-a0" value="# _data: Float64Array" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;rounded=0;strokeColor=none;fillColor=none;spacing=0;fontFamily=Helvetica;fontSize=15;fontColor=#000000;spacingLeft=12;" vertex="1" parent="Tensor">
+          <mxGeometry x="0" y="56" width="690" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="Tensor-a1" value="# _requires_grad: bool" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;rounded=0;strokeColor=none;fillColor=none;spacing=0;fontFamily=Helvetica;fontSize=15;fontColor=#000000;spacingLeft=12;" vertex="1" parent="Tensor">
+          <mxGeometry x="0" y="77" width="690" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="Tensor-a2" value="# _grad: Float64Array | None" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;rounded=0;strokeColor=none;fillColor=none;spacing=0;fontFamily=Helvetica;fontSize=15;fontColor=#000000;spacingLeft=12;" vertex="1" parent="Tensor">
+          <mxGeometry x="0" y="98" width="690" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="Tensor-a3" value="# _prev: tuple[Tensor, ...]" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;rounded=0;strokeColor=none;fillColor=none;spacing=0;fontFamily=Helvetica;fontSize=15;fontColor=#000000;spacingLeft=12;" vertex="1" parent="Tensor">
+          <mxGeometry x="0" y="119" width="690" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="Tensor-a4" value="# _op: str" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;rounded=0;strokeColor=none;fillColor=none;spacing=0;fontFamily=Helvetica;fontSize=15;fontColor=#000000;spacingLeft=12;" vertex="1" parent="Tensor">
+          <mxGeometry x="0" y="140" width="690" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="Tensor-a5" value="# _backward: Callable[[], None]" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;rounded=0;strokeColor=none;fillColor=none;spacing=0;fontFamily=Helvetica;fontSize=15;fontColor=#000000;spacingLeft=12;" vertex="1" parent="Tensor">
+          <mxGeometry x="0" y="161" width="690" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="Tensor-a6" value="+ requires_grad: bool {readOnly}" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;rounded=0;strokeColor=none;fillColor=none;spacing=0;fontFamily=Helvetica;fontSize=15;fontColor=#000000;spacingLeft=12;" vertex="1" parent="Tensor">
+          <mxGeometry x="0" y="182" width="690" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="Tensor-a7" value="+ data: Float64Array {readOnly}" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;rounded=0;strokeColor=none;fillColor=none;spacing=0;fontFamily=Helvetica;fontSize=15;fontColor=#000000;spacingLeft=12;" vertex="1" parent="Tensor">
+          <mxGeometry x="0" y="203" width="690" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="Tensor-a8" value="+ grad: Float64Array | None {readOnly}" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;rounded=0;strokeColor=none;fillColor=none;spacing=0;fontFamily=Helvetica;fontSize=15;fontColor=#000000;spacingLeft=12;" vertex="1" parent="Tensor">
+          <mxGeometry x="0" y="224" width="690" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="Tensor-a9" value="+ shape: tuple[int, ...] {readOnly}" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;rounded=0;strokeColor=none;fillColor=none;spacing=0;fontFamily=Helvetica;fontSize=15;fontColor=#000000;spacingLeft=12;" vertex="1" parent="Tensor">
+          <mxGeometry x="0" y="245" width="690" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="Tensor-a10" value="+ ndim: int {readOnly}" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;rounded=0;strokeColor=none;fillColor=none;spacing=0;fontFamily=Helvetica;fontSize=15;fontColor=#000000;spacingLeft=12;" vertex="1" parent="Tensor">
+          <mxGeometry x="0" y="266" width="690" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="Tensor-div" value="" style="line;html=1;strokeColor=#000000;strokeWidth=1;direction=east;" vertex="1" parent="Tensor">
+          <mxGeometry x="0" y="295" width="690" height="0" as="geometry" />
+        </mxCell>
+        <mxCell id="Tensor-m0" value="+ __init__(data: ArrayLike, *, requires_grad: bool = False, children: tuple[Tensor, ...] = (), op: str = &amp;quot;&amp;quot;):&lt;br&gt;None" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;rounded=0;strokeColor=none;fillColor=none;spacing=0;fontFamily=Helvetica;fontSize=15;fontColor=#000000;spacingLeft=12;" vertex="1" parent="Tensor">
+          <mxGeometry x="0" y="303" width="690" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="Tensor-m1" value="# _ensure_tensor(other: Tensor | float): Tensor {staticmethod}" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;rounded=0;strokeColor=none;fillColor=none;spacing=0;fontFamily=Helvetica;fontSize=15;fontColor=#000000;spacingLeft=12;" vertex="1" parent="Tensor">
+          <mxGeometry x="0" y="345" width="690" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="Tensor-m2" value="+ zero_grad(): None" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;rounded=0;strokeColor=none;fillColor=none;spacing=0;fontFamily=Helvetica;fontSize=15;fontColor=#000000;spacingLeft=12;" vertex="1" parent="Tensor">
+          <mxGeometry x="0" y="366" width="690" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="Tensor-m3" value="+ backward(): None" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;rounded=0;strokeColor=none;fillColor=none;spacing=0;fontFamily=Helvetica;fontSize=15;fontColor=#000000;spacingLeft=12;" vertex="1" parent="Tensor">
+          <mxGeometry x="0" y="387" width="690" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="Tensor-m4" value="# _unbroadcast(grad: Float64Array, target_shape: tuple[int, ...]): Float64Array {staticmethod}" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;rounded=0;strokeColor=none;fillColor=none;spacing=0;fontFamily=Helvetica;fontSize=15;fontColor=#000000;spacingLeft=12;" vertex="1" parent="Tensor">
+          <mxGeometry x="0" y="408" width="690" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="Tensor-m5" value="+ __add__(other: Tensor | float): Tensor" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;rounded=0;strokeColor=none;fillColor=none;spacing=0;fontFamily=Helvetica;fontSize=15;fontColor=#000000;spacingLeft=12;" vertex="1" parent="Tensor">
+          <mxGeometry x="0" y="429" width="690" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="Tensor-m6" value="+ __mul__(other: Tensor | float): Tensor" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;rounded=0;strokeColor=none;fillColor=none;spacing=0;fontFamily=Helvetica;fontSize=15;fontColor=#000000;spacingLeft=12;" vertex="1" parent="Tensor">
+          <mxGeometry x="0" y="450" width="690" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="Tensor-m7" value="+ __matmul__(other: Tensor): Tensor" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;rounded=0;strokeColor=none;fillColor=none;spacing=0;fontFamily=Helvetica;fontSize=15;fontColor=#000000;spacingLeft=12;" vertex="1" parent="Tensor">
+          <mxGeometry x="0" y="471" width="690" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="Tensor-m8" value="+ __repr__(): str" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;rounded=0;strokeColor=none;fillColor=none;spacing=0;fontFamily=Helvetica;fontSize=15;fontColor=#000000;spacingLeft=12;" vertex="1" parent="Tensor">
+          <mxGeometry x="0" y="492" width="690" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="Sequential" value="&lt;b&gt;Sequential&lt;/b&gt;" style="swimlane;html=1;horizontal=1;startSize=48;rounded=0;collapsible=0;recursiveResize=0;resizeParent=0;swimlaneLine=1;separatorColor=#000000;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1;fontFamily=Helvetica;fontSize=20;fontColor=#000000;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1530" y="160" width="610" height="185" as="geometry" />
+        </mxCell>
+        <mxCell id="Sequential-a0" value="+ layers: list[Layer]" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;rounded=0;strokeColor=none;fillColor=none;spacing=0;fontFamily=Helvetica;fontSize=15;fontColor=#000000;spacingLeft=12;" vertex="1" parent="Sequential">
+          <mxGeometry x="0" y="56" width="610" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="Sequential-div" value="" style="line;html=1;strokeColor=#000000;strokeWidth=1;direction=east;" vertex="1" parent="Sequential">
+          <mxGeometry x="0" y="85" width="610" height="0" as="geometry" />
+        </mxCell>
+        <mxCell id="Sequential-m0" value="+ __init__(layers: list[Layer]): None" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;rounded=0;strokeColor=none;fillColor=none;spacing=0;fontFamily=Helvetica;fontSize=15;fontColor=#000000;spacingLeft=12;" vertex="1" parent="Sequential">
+          <mxGeometry x="0" y="93" width="610" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="Sequential-m1" value="+ forward(x: Float64Array): Float64Array" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;rounded=0;strokeColor=none;fillColor=none;spacing=0;fontFamily=Helvetica;fontSize=15;fontColor=#000000;spacingLeft=12;" vertex="1" parent="Sequential">
+          <mxGeometry x="0" y="114" width="610" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="Sequential-m2" value="+ backward(grad_output: Float64Array): Float64Array" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;rounded=0;strokeColor=none;fillColor=none;spacing=0;fontFamily=Helvetica;fontSize=15;fontColor=#000000;spacingLeft=12;" vertex="1" parent="Sequential">
+          <mxGeometry x="0" y="135" width="610" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="Sequential-m3" value="+ parameters(): list[tuple[Float64Array, Float64Array]]" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;rounded=0;strokeColor=none;fillColor=none;spacing=0;fontFamily=Helvetica;fontSize=15;fontColor=#000000;spacingLeft=12;" vertex="1" parent="Sequential">
+          <mxGeometry x="0" y="156" width="610" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="Loss" value="&lt;span style=&quot;font-size:14px;color:#333333&quot;&gt;«ABC»&lt;/span&gt;&lt;br&gt;&lt;i&gt;&lt;b&gt;Loss&lt;/b&gt;&lt;/i&gt;" style="swimlane;html=1;horizontal=1;startSize=48;rounded=0;collapsible=0;recursiveResize=0;resizeParent=0;swimlaneLine=1;separatorColor=#000000;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1;fontFamily=Helvetica;fontSize=20;fontColor=#000000;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1530" y="435" width="560" height="124" as="geometry" />
+        </mxCell>
+        <mxCell id="Loss-div" value="" style="line;html=1;strokeColor=#000000;strokeWidth=1;direction=east;" vertex="1" parent="Loss">
+          <mxGeometry x="0" y="66" width="560" height="0" as="geometry" />
+        </mxCell>
+        <mxCell id="Loss-m0" value="&lt;i&gt;+ forward(y_pred: Float64Array, y_true: Float64Array): float&lt;/i&gt;" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;rounded=0;strokeColor=none;fillColor=none;spacing=0;fontFamily=Helvetica;fontSize=15;fontColor=#000000;spacingLeft=12;" vertex="1" parent="Loss">
+          <mxGeometry x="0" y="74" width="560" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="Loss-m1" value="&lt;i&gt;+ backward(y_pred: Float64Array, y_true: Float64Array): Float64Array&lt;/i&gt;" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;rounded=0;strokeColor=none;fillColor=none;spacing=0;fontFamily=Helvetica;fontSize=15;fontColor=#000000;spacingLeft=12;" vertex="1" parent="Loss">
+          <mxGeometry x="0" y="95" width="560" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="MSELoss" value="&lt;b&gt;MSELoss&lt;/b&gt;" style="swimlane;html=1;horizontal=1;startSize=48;rounded=0;collapsible=0;recursiveResize=0;resizeParent=0;swimlaneLine=1;separatorColor=#000000;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1;fontFamily=Helvetica;fontSize=20;fontColor=#000000;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1530" y="710" width="560" height="124" as="geometry" />
+        </mxCell>
+        <mxCell id="MSELoss-div" value="" style="line;html=1;strokeColor=#000000;strokeWidth=1;direction=east;" vertex="1" parent="MSELoss">
+          <mxGeometry x="0" y="66" width="560" height="0" as="geometry" />
+        </mxCell>
+        <mxCell id="MSELoss-m0" value="+ forward(y_pred: Float64Array, y_true: Float64Array): float" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;rounded=0;strokeColor=none;fillColor=none;spacing=0;fontFamily=Helvetica;fontSize=15;fontColor=#000000;spacingLeft=12;" vertex="1" parent="MSELoss">
+          <mxGeometry x="0" y="74" width="560" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="MSELoss-m1" value="+ backward(y_pred: Float64Array, y_true: Float64Array): Float64Array" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;rounded=0;strokeColor=none;fillColor=none;spacing=0;fontFamily=Helvetica;fontSize=15;fontColor=#000000;spacingLeft=12;" vertex="1" parent="MSELoss">
+          <mxGeometry x="0" y="95" width="560" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="Optimizer" value="&lt;span style=&quot;font-size:14px;color:#333333&quot;&gt;«ABC»&lt;/span&gt;&lt;br&gt;&lt;i&gt;&lt;b&gt;Optimizer&lt;/b&gt;&lt;/i&gt;" style="swimlane;html=1;horizontal=1;startSize=48;rounded=0;collapsible=0;recursiveResize=0;resizeParent=0;swimlaneLine=1;separatorColor=#000000;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1;fontFamily=Helvetica;fontSize=20;fontColor=#000000;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="2170" y="435" width="570" height="164" as="geometry" />
+        </mxCell>
+        <mxCell id="Optimizer-a0" value="# _lr: float" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;rounded=0;strokeColor=none;fillColor=none;spacing=0;fontFamily=Helvetica;fontSize=15;fontColor=#000000;spacingLeft=12;" vertex="1" parent="Optimizer">
+          <mxGeometry x="0" y="56" width="570" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="Optimizer-a1" value="+ lr: float {get, set}" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;rounded=0;strokeColor=none;fillColor=none;spacing=0;fontFamily=Helvetica;fontSize=15;fontColor=#000000;spacingLeft=12;" vertex="1" parent="Optimizer">
+          <mxGeometry x="0" y="77" width="570" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="Optimizer-div" value="" style="line;html=1;strokeColor=#000000;strokeWidth=1;direction=east;" vertex="1" parent="Optimizer">
+          <mxGeometry x="0" y="106" width="570" height="0" as="geometry" />
+        </mxCell>
+        <mxCell id="Optimizer-m0" value="+ __init__(lr: float): None" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;rounded=0;strokeColor=none;fillColor=none;spacing=0;fontFamily=Helvetica;fontSize=15;fontColor=#000000;spacingLeft=12;" vertex="1" parent="Optimizer">
+          <mxGeometry x="0" y="114" width="570" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="Optimizer-m1" value="&lt;i&gt;+ step(params: list[tuple[Float64Array, Float64Array]]): None&lt;/i&gt;" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;rounded=0;strokeColor=none;fillColor=none;spacing=0;fontFamily=Helvetica;fontSize=15;fontColor=#000000;spacingLeft=12;" vertex="1" parent="Optimizer">
+          <mxGeometry x="0" y="135" width="570" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="SGD" value="&lt;b&gt;SGD&lt;/b&gt;" style="swimlane;html=1;horizontal=1;startSize=48;rounded=0;collapsible=0;recursiveResize=0;resizeParent=0;swimlaneLine=1;separatorColor=#000000;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1;fontFamily=Helvetica;fontSize=20;fontColor=#000000;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="2170" y="710" width="570" height="103" as="geometry" />
+        </mxCell>
+        <mxCell id="SGD-div" value="" style="line;html=1;strokeColor=#000000;strokeWidth=1;direction=east;" vertex="1" parent="SGD">
+          <mxGeometry x="0" y="66" width="570" height="0" as="geometry" />
+        </mxCell>
+        <mxCell id="SGD-m0" value="+ step(params: list[tuple[Float64Array, Float64Array]]): None" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;rounded=0;strokeColor=none;fillColor=none;spacing=0;fontFamily=Helvetica;fontSize=15;fontColor=#000000;spacingLeft=12;" vertex="1" parent="SGD">
+          <mxGeometry x="0" y="74" width="570" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="TrainingConfig" value="&lt;span style=&quot;font-size:14px;color:#333333&quot;&gt;«dataclass, frozen»&lt;/span&gt;&lt;br&gt;&lt;b&gt;TrainingConfig&lt;/b&gt;" style="swimlane;html=1;horizontal=1;startSize=48;rounded=0;collapsible=0;recursiveResize=0;resizeParent=0;swimlaneLine=1;separatorColor=#000000;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1;fontFamily=Helvetica;fontSize=20;fontColor=#000000;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="2210" y="160" width="530" height="185" as="geometry" />
+        </mxCell>
+        <mxCell id="TrainingConfig-a0" value="+ epochs: int = 100 {readOnly}" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;rounded=0;strokeColor=none;fillColor=none;spacing=0;fontFamily=Helvetica;fontSize=15;fontColor=#000000;spacingLeft=12;" vertex="1" parent="TrainingConfig">
+          <mxGeometry x="0" y="56" width="530" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="TrainingConfig-a1" value="+ batch_size: int = 32 {readOnly}" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;rounded=0;strokeColor=none;fillColor=none;spacing=0;fontFamily=Helvetica;fontSize=15;fontColor=#000000;spacingLeft=12;" vertex="1" parent="TrainingConfig">
+          <mxGeometry x="0" y="77" width="530" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="TrainingConfig-a2" value="+ seed: int = 42 {readOnly}" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;rounded=0;strokeColor=none;fillColor=none;spacing=0;fontFamily=Helvetica;fontSize=15;fontColor=#000000;spacingLeft=12;" vertex="1" parent="TrainingConfig">
+          <mxGeometry x="0" y="98" width="530" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="TrainingConfig-div" value="" style="line;html=1;strokeColor=#000000;strokeWidth=1;direction=east;" vertex="1" parent="TrainingConfig">
+          <mxGeometry x="0" y="127" width="530" height="0" as="geometry" />
+        </mxCell>
+        <mxCell id="TrainingConfig-m0" value="+ __init__(epochs: int = 100, batch_size: int = 32, seed: int = 42): None" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;rounded=0;strokeColor=none;fillColor=none;spacing=0;fontFamily=Helvetica;fontSize=15;fontColor=#000000;spacingLeft=12;" vertex="1" parent="TrainingConfig">
+          <mxGeometry x="0" y="135" width="530" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="TrainingConfig-m1" value="+ __post_init__(): None" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;rounded=0;strokeColor=none;fillColor=none;spacing=0;fontFamily=Helvetica;fontSize=15;fontColor=#000000;spacingLeft=12;" vertex="1" parent="TrainingConfig">
+          <mxGeometry x="0" y="156" width="530" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="Callback" value="&lt;span style=&quot;font-size:14px;color:#333333&quot;&gt;«Protocol»&lt;/span&gt;&lt;br&gt;&lt;b&gt;Callback&lt;/b&gt;" style="swimlane;html=1;horizontal=1;startSize=48;rounded=0;collapsible=0;recursiveResize=0;resizeParent=0;swimlaneLine=1;separatorColor=#000000;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1;fontFamily=Helvetica;fontSize=20;fontColor=#000000;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="1530" y="955" width="610" height="103" as="geometry" />
+        </mxCell>
+        <mxCell id="Callback-div" value="" style="line;html=1;strokeColor=#000000;strokeWidth=1;direction=east;" vertex="1" parent="Callback">
+          <mxGeometry x="0" y="66" width="610" height="0" as="geometry" />
+        </mxCell>
+        <mxCell id="Callback-m0" value="&lt;i&gt;+ on_epoch_end(epoch: int, loss: float, accuracy: float): bool&lt;/i&gt;" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;rounded=0;strokeColor=none;fillColor=none;spacing=0;fontFamily=Helvetica;fontSize=15;fontColor=#000000;spacingLeft=12;" vertex="1" parent="Callback">
+          <mxGeometry x="0" y="74" width="610" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="StopAtLowLoss" value="&lt;b&gt;StopAtLowLoss&lt;/b&gt;" style="swimlane;html=1;horizontal=1;startSize=48;rounded=0;collapsible=0;recursiveResize=0;resizeParent=0;swimlaneLine=1;separatorColor=#000000;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1;fontFamily=Helvetica;fontSize=20;fontColor=#000000;align=center;verticalAlign=middle;spacing=0;" vertex="1" parent="1">
+          <mxGeometry x="2210" y="955" width="530" height="103" as="geometry" />
+        </mxCell>
+        <mxCell id="StopAtLowLoss-div" value="" style="line;html=1;strokeColor=#000000;strokeWidth=1;direction=east;" vertex="1" parent="StopAtLowLoss">
+          <mxGeometry x="0" y="66" width="530" height="0" as="geometry" />
+        </mxCell>
+        <mxCell id="StopAtLowLoss-m0" value="+ on_epoch_end(epoch: int, loss: float, accuracy: float): bool" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;rounded=0;strokeColor=none;fillColor=none;spacing=0;fontFamily=Helvetica;fontSize=15;fontColor=#000000;spacingLeft=12;" vertex="1" parent="StopAtLowLoss">
+          <mxGeometry x="0" y="74" width="530" height="21" as="geometry" />
+        </mxCell>
+        <mxCell id="TrainableLayer-is-Layer" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;orthogonal=1;html=1;strokeColor=#000000;strokeWidth=1.2;fontFamily=Helvetica;fontSize=15;fontColor=#000000;startArrow=none;endArrow=block;endFill=0;endSize=14;exitX=0.5;exitY=0;exitPerimeter=1;entryX=0.26;entryY=1;entryPerimeter=1;" edge="1" parent="1" source="TrainableLayer" target="Layer">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="370.0" y="460" />
+              <mxPoint x="861.2" y="460" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ActivationLayer-is-Layer" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;orthogonal=1;html=1;strokeColor=#000000;strokeWidth=1.2;fontFamily=Helvetica;fontSize=15;fontColor=#000000;startArrow=none;endArrow=block;endFill=0;endSize=14;exitX=0.5;exitY=0;exitPerimeter=1;entryX=0.74;entryY=1;entryPerimeter=1;" edge="1" parent="1" source="ActivationLayer" target="Layer">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1035.0" y="460" />
+              <mxPoint x="1158.8" y="460" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Dense-is-TrainableLayer" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;orthogonal=1;html=1;strokeColor=#000000;strokeWidth=1.2;fontFamily=Helvetica;fontSize=15;fontColor=#000000;startArrow=none;endArrow=block;endFill=0;endSize=14;exitX=0.5;exitY=0;exitPerimeter=1;entryX=0.5;entryY=1;entryPerimeter=1;" edge="1" parent="1" source="Dense" target="TrainableLayer">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="395.0" y="695" />
+              <mxPoint x="370.0" y="695" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ReLU-is-ActivationLayer" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;orthogonal=1;html=1;strokeColor=#000000;strokeWidth=1.2;fontFamily=Helvetica;fontSize=15;fontColor=#000000;startArrow=none;endArrow=block;endFill=0;endSize=14;exitX=0.5;exitY=0;exitPerimeter=1;entryX=0.5;entryY=1;entryPerimeter=1;" edge="1" parent="1" source="ReLU" target="ActivationLayer">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="935.0" y="719" />
+              <mxPoint x="1035.0" y="719" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="Sigmoid-is-ActivationLayer" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;orthogonal=1;html=1;strokeColor=#000000;strokeWidth=1.2;fontFamily=Helvetica;fontSize=15;fontColor=#000000;startArrow=none;endArrow=block;endFill=0;endSize=14;exitX=0.5;exitY=0;exitPerimeter=1;entryX=0.5;entryY=1;entryPerimeter=1;" edge="1" parent="1" source="Sigmoid" target="ActivationLayer">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1305.0" y="719" />
+              <mxPoint x="1035.0" y="719" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="model-layers" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;orthogonal=1;html=1;strokeColor=#000000;strokeWidth=1.2;fontFamily=Helvetica;fontSize=15;fontColor=#000000;startArrow=diamondThin;startFill=0;startSize=18;endArrow=none;exitX=0;exitY=0.34;exitPerimeter=1;entryX=1;entryY=0.34;entryPerimeter=1;" edge="1" parent="1" source="Sequential" target="Layer">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1420" y="222.9" />
+              <mxPoint x="1420" y="244.32" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="model-layers-label-0" value="0..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontColor=#000000;fontFamily=Helvetica;fontSize=15;" vertex="1" connectable="0" parent="model-layers">
+          <mxGeometry x="-0.88" y="0" width="80" height="20" relative="1" as="geometry">
+            <mxPoint x="-15" y="-18" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="model-layers-label-1" value="0..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontColor=#000000;fontFamily=Helvetica;fontSize=15;" vertex="1" connectable="0" parent="model-layers">
+          <mxGeometry x="0.8799999999999999" y="0" width="80" height="20" relative="1" as="geometry">
+            <mxPoint x="15" y="-18" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="MSELoss-is-Loss" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;orthogonal=1;html=1;strokeColor=#000000;strokeWidth=1.2;fontFamily=Helvetica;fontSize=15;fontColor=#000000;startArrow=none;endArrow=block;endFill=0;endSize=14;exitX=0.5;exitY=0;exitPerimeter=1;entryX=0.5;entryY=1;entryPerimeter=1;" edge="1" parent="1" source="MSELoss" target="Loss">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1810.0" y="640" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="SGD-is-Optimizer" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;orthogonal=1;html=1;strokeColor=#000000;strokeWidth=1.2;fontFamily=Helvetica;fontSize=15;fontColor=#000000;startArrow=none;endArrow=block;endFill=0;endSize=14;exitX=0.5;exitY=0;exitPerimeter=1;entryX=0.5;entryY=1;entryPerimeter=1;" edge="1" parent="1" source="SGD" target="Optimizer">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="2455.0" y="660" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="test-callback" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;orthogonal=1;html=1;strokeColor=#000000;strokeWidth=1.2;fontFamily=Helvetica;fontSize=15;fontColor=#000000;startArrow=none;endArrow=block;endFill=0;endSize=14;dashed=1;dashPattern=7 5;exitX=0;exitY=0.5;exitPerimeter=1;entryX=1;entryY=0.5;entryPerimeter=1;" edge="1" parent="1" source="StopAtLowLoss" target="Callback">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="2175" y="1006.5" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tensor-prev" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;orthogonal=1;html=1;strokeColor=#000000;strokeWidth=1.2;fontFamily=Helvetica;fontSize=15;fontColor=#000000;startArrow=none;endArrow=open;endFill=0;endSize=10;exitX=0;exitY=0.33;exitPerimeter=1;entryX=0;entryY=0.58;entryPerimeter=1;" edge="1" parent="1" source="Tensor" target="Tensor">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="730" y="1161.93" />
+              <mxPoint x="730" y="1292.18" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tensor-prev-label-0" value="0..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontColor=#000000;fontFamily=Helvetica;fontSize=15;" vertex="1" connectable="0" parent="tensor-prev">
+          <mxGeometry x="-0.84" y="0" width="80" height="20" relative="1" as="geometry">
+            <mxPoint x="-4" y="-17" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tensor-prev-label-1" value="0..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontColor=#000000;fontFamily=Helvetica;fontSize=15;" vertex="1" connectable="0" parent="tensor-prev">
+          <mxGeometry x="0.8" y="0" width="80" height="20" relative="1" as="geometry">
+            <mxPoint x="-4" y="16" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="tensor-prev-label-2" value="_prev" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontColor=#000000;fontFamily=Helvetica;fontSize=15;" vertex="1" connectable="0" parent="tensor-prev">
+          <mxGeometry x="0.0" y="0" width="80" height="20" relative="1" as="geometry">
+            <mxPoint x="-36" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="legend-title" value="&lt;b&gt;UML Legend&lt;/b&gt;" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;rounded=0;strokeColor=none;fillColor=none;spacing=0;fontFamily=Helvetica;fontSize=21;fontColor=#000000;" vertex="1" parent="1">
+          <mxGeometry x="75" y="160" width="625" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-edge-0" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;orthogonal=1;html=1;strokeColor=#000000;strokeWidth=1.2;fontFamily=Helvetica;fontSize=15;fontColor=#000000;startArrow=none;endArrow=block;endFill=0;endSize=14;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="75" y="217" as="sourcePoint" />
+            <mxPoint x="145" y="217" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="legend-label-0" value="Generalization" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;rounded=0;strokeColor=none;fillColor=none;spacing=0;fontFamily=Helvetica;fontSize=14;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="159" y="206" width="235" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-edge-1" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;orthogonal=1;html=1;strokeColor=#000000;strokeWidth=1.2;fontFamily=Helvetica;fontSize=15;fontColor=#000000;startArrow=none;endArrow=block;endFill=0;endSize=14;dashed=1;dashPattern=7 5;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="395" y="217" as="sourcePoint" />
+            <mxPoint x="465" y="217" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="legend-label-1" value="Realization" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;rounded=0;strokeColor=none;fillColor=none;spacing=0;fontFamily=Helvetica;fontSize=14;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="479" y="206" width="235" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-edge-2" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;orthogonal=1;html=1;strokeColor=#000000;strokeWidth=1.2;fontFamily=Helvetica;fontSize=15;fontColor=#000000;startArrow=none;endArrow=open;endFill=0;endSize=10;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="75" y="259" as="sourcePoint" />
+            <mxPoint x="145" y="259" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="legend-label-2" value="Association" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;rounded=0;strokeColor=none;fillColor=none;spacing=0;fontFamily=Helvetica;fontSize=14;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="159" y="248" width="235" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-edge-3" value="" style="edgeStyle=segmentEdgeStyle;rounded=0;orthogonal=1;html=1;strokeColor=#000000;strokeWidth=1.2;fontFamily=Helvetica;fontSize=15;fontColor=#000000;startArrow=diamondThin;startFill=0;startSize=18;endArrow=none;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="395" y="259" as="sourcePoint" />
+            <mxPoint x="465" y="259" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="legend-label-3" value="Aggregation" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;rounded=0;strokeColor=none;fillColor=none;spacing=0;fontFamily=Helvetica;fontSize=14;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="479" y="248" width="235" height="22" as="geometry" />
+        </mxCell>
+        <mxCell id="note-2" value="Float64Array = NDArray[np.float64] · WeightInitializer = Callable[[int, int, np.random.Generator], Float64Array]." style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;rounded=0;strokeColor=none;fillColor=none;spacing=0;fontFamily=Helvetica;fontSize=16;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="75" y="1535" width="2700" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="note-3" value="StopAtLowLoss: tests/test_protocols.py." style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;rounded=0;strokeColor=none;fillColor=none;spacing=0;fontFamily=Helvetica;fontSize=16;fontColor=#333333;" vertex="1" parent="1">
+          <mxGeometry x="75" y="1565" width="2700" height="25" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
